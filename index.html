@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Majlis Digital</title>
+    <!-- Inter Font & FontAwesome for icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Design System & Custom Properties --- */
+        :root {
+            --bg-sand: #F5F5DC;
+            --accent-gold: #D4AF37;
+            --deep-teal: #008080;
+            --zayed-green: #00732F;
+            --crimson-red: #FF0000;
+            --pearl-white: rgba(255, 255, 255, 0.75);
+            --glow-turquoise: #00F5D4;
+        }
+
+        /* --- Global Resets & Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #E6DFD3 0%, var(--bg-sand) 100%);
+            min-height: 100vh;
+            color: #2C3E50;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 1rem;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Header Styling --- */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--deep-teal);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Subtitle reflecting the modern-heritage fusion */
+        header p {
+            font-size: 1rem;
+            color: #7F8C8D;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Dashboard Responsive Grid --- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 3rem;
+        }
+
+        /* --- Glassmorphism Card Styling --- */
+        .card {
+            background: var(--pearl-white);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 80, 80, 0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dynamic Hover Glow Effect */
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--glow-turquoise);
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.4), 0 12px 40px rgba(0, 80, 80, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Card 1: Daily Karam (To-Do) Custom UI --- */
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(0, 80, 80, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--deep-teal);
+        }
+
+        /* Mashrabiya Lattice Interactive Button Profile */
+        .btn-add {
+            background-color: var(--accent-gold);
+            background-image: radial-gradient(rgba(0, 80, 80, 0.15) 15%, transparent 16%), radial-gradient(rgba(0, 80, 80, 0.15) 15%, transparent 16%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            color: #FFFFFF;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.1s ease;
+        }
+
+        .btn-add:active {
+            transform: scale(0.94);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.15);
+        }
+
+        .task-list {
+            list-style: none;
+            overflow-y: auto;
+            max-height: 240px;
+        }
+
+        .task-list li {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-gold);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-list li:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* "Honored" Tasks cross out status */
+        .task-list li.honored {
+            text-decoration: line-through;
+            color: #95A5A6;
+            border-left-color: #95A5A6;
+            opacity: 0.7;
+        }
+
+        /* --- Card 2: Reflection Clock (Timer) Custom UI --- */
+        .card.timer-running {
+            background: rgba(230, 245, 235, 0.85); /* Smooth Zayed Green variant */
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 300;
+            text-align: center;
+            color: var(--deep-teal);
+            margin: 1.5rem 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-timer {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--deep-teal);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--deep-teal);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-timer:hover {
+            background: var(--deep-teal);
+            color: #FFF;
+        }
+
+        /* Sustainability/Progress Bar Wrapper */
+        .sustainability-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .sustainability-bar {
+            height: 100%;
+            width: 100%;
+            background: var(--zayed-green); /* UAE Flag Green representing sustainability */
+            transition: width 1s linear;
+        }
+
+        /* --- Card 3: Founders Wisdom (Quotes) Custom UI --- */
+        .wisdom-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+            text-align: center;
+            padding: 0 0.5rem;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #34495E;
+            margin-bottom: 1rem;
+        }
+
+        .quote-author {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Footer Layout with Sadu Geometric Border Accent --- */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            position: relative;
+        }
+
+        /* Pure CSS Sadu-inspired geometric motif pattern line */
+        .sadu-border {
+            height: 6px;
+            width: 100%;
+            background-color: var(--crimson-red);
+            background-image: linear-gradient(90deg, var(--zayed-green) 25%, transparent 25%), 
+                              linear-gradient(90deg, var(--accent-gold) 50%, transparent 50%);
+            background-size: 40px 100%, 20px 100%;
+            margin-bottom: 1rem;
+            border-radius: 2px;
+        }
+
+        .arabic-word-highlight {
+            font-style: italic;
+            color: var(--deep-teal);
+            font-size: 0.95rem;
+        }
+
+        .arabic-word-highlight strong {
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .card {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Al Majlis Digital</h1>
+        <p>Tradition Meets Innovation</p>
+    </header>
+
+    <!-- Main Content App Canvas -->
+    <main class="dashboard-grid">
+        
+        <!-- Card 1: Daily Karam -->
+        <section class="card" id="karam-card">
+            <h2><i class="fa-solid fa-hand-holding-heart"></i> Daily Karam</h2>
+            <div class="input-group">
+                <input type="text" id="karam-input" placeholder="Record an act of kindness..." maxlength="60">
+                <button class="btn-add" id="karam-add-btn">Add</button>
+            </div>
+            <ul class="task-list" id="karam-list"></ul>
+        </section>
+
+        <!-- Card 2: Reflection Clock -->
+        <section class="card" id="clock-card">
+            <h2><i class="fa-regular fa-hourglass-half"></i> Reflection Clock</h2>
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-controls">
+                <button class="btn-timer" id="timer-start">Start</button>
+                <button class="btn-timer" id="timer-pause">Pause</button>
+                <button class="btn-timer" id="timer-reset">Reset</button>
+            </div>
+            <!-- Sustainability Progress Bar representing time passing -->
+            <div class="sustainability-bar-container">
+                <div class="sustainability-bar" id="sustainability-bar"></div>
+            </div>
+        </section>
+
+        <!-- Card 3: Founders Wisdom -->
+        <section class="card" id="wisdom-card">
+            <h2><i class="fa-solid fa-gavel"></i> Founders Wisdom</h2>
+            <div class="wisdom-container">
+                <p class="quote-text" id="quote-text">Loading insights...</p>
+                <p class="quote-author" id="quote-author"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Footer Configuration -->
+    <footer>
+        <div class="sadu-border"></div>
+        <p class="arabic-word-highlight">
+            Featured Term: <strong>Barakat</strong> — Blessing / Divine abundance — (Ba-ra-kat)
+        </p>
+    </footer>
+
+    <!-- Application Controller Logic Engine -->
+    <script>
+        // ==========================================
+        // CARD 1: DAILY KARAM CONTROLLER (TO-DO)
+        // ==========================================
+        const karamInput = document.getElementById('karam-input');
+        const karamAddBtn = document.getElementById('karam-add-btn');
+        const karamList = document.getElementById('karam-list');
+
+        // Load tasks from storage safely on app init
+        let itemsArray = localStorage.getItem('actsOfKaram') ? JSON.parse(localStorage.getItem('actsOfKaram')) : [];
+        
+        function updateKaramStorage() {
+            localStorage.setItem('actsOfKaram', JSON.stringify(itemsArray));
+        }
+
+        function renderKaramList() {
+            karamList.innerHTML = '';
+            itemsArray.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.textContent = item.text;
+                if (item.honored) {
+                    li.classList.add('honored');
+                }
+                
+                // Single Click: Toggle Completion status state ("Honored")
+                li.addEventListener('click', () => {
+                    itemsArray[index].honored = !itemsArray[index].honored;
+                    updateKaramStorage();
+                    renderKaramList();
+                });
+
+                // Double Click: Clean dismissal out of existence
+                li.addEventListener('dblclick', (e) => {
+                    e.stopPropagation(); // Avoid double fire conflict with single click
+                    itemsArray.splice(index, 1);
+                    updateKaramStorage();
+                    renderKaramList();
+                });
+
+                karamList.appendChild(li);
+            });
+        }
+
+        function addKaramItem() {
+            const text = karamInput.value.trim();
+            if (text === '') return;
+            
+            itemsArray.push({ text: text, honored: false });
+            updateKaramStorage();
+            renderKaramList();
+            karamInput.value = '';
+        }
+
+        karamAddBtn.addEventListener('click', addKaramItem);
+        karamInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addKaramItem();
+        });
+
+
+        // ==========================================
+        // CARD 2: REFLECTION CLOCK (TIMER ENGINE)
+        // ==========================================
+        let timerInterval = null;
+        const totalSeconds = 25 * 60;
+        let secondsRemaining = totalSeconds;
+        
+        const clockCard = document.getElementById('clock-card');
+        const timerDisplay = document.getElementById('timer-display');
+        const startBtn = document.getElementById('timer-start');
+        const pauseBtn = document.getElementById('timer-pause');
+        const resetBtn = document.getElementById('timer-reset');
+        const progressBar = document.getElementById('sustainability-bar');
+
+        function formatDisplayTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateProgressBar() {
+            const percentage = (secondsRemaining / totalSeconds) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function startTimer() {
+            if (timerInterval !== null) return; // Prevent thread overlapping duplicate loops
+            
+            clockCard.classList.add('timer-running');
+            timerInterval = setInterval(() => {
+                if (secondsRemaining > 0) {
+                    secondsRemaining--;
+                    timerDisplay.textContent = formatDisplayTime(secondsRemaining);
+                    updateProgressBar();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    clockCard.classList.remove('timer-running');
+                    alert("Time for reflection has concluded.");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            clockCard.classList.remove('timer-running');
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            secondsRemaining = totalSeconds;
+            timerDisplay.textContent = formatDisplayTime(secondsRemaining);
+            progressBar.style.width = '100%';
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        pauseBtn.addEventListener('click', pauseTimer);
+        resetBtn.addEventListener('click', resetTimer);
+
+
+        // ==========================================
+        // CARD 3: FOUNDERS WISDOM (JSON POOL Engine)
+        // ==========================================
+        const foundersQuotes = [
+            {
+                "quote": "He who does not know his past cannot understand the present or face the future. It is from the past that we learn.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "The future belongs to those who can imagine it, design it, and execute it. It isn’t something you await, but rather create.",
+                "author": "Sheikh Mohammed bin Rashid Al Maktoum"
+            },
+            {
+                "quote": "We must not rely on oil alone to secure our future economy. We must invest in minds and prepare our youth for tomorrow.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "History is a continuous chain of events. The present is only an extension of the past.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "Wealth is not money. Wealth lies in men. This is where true power lies, the power we value.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "An environment-friendly culture should be an integral part of our daily lives, protecting nature for generations to come.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "The race for excellence has no finish line.",
+                "author": "Sheikh Mohammed bin Rashid Al Maktoum"
+            },
+            {
+                "quote": "To take risks and fail is not a failure. The real failure is to choose not to try at all.",
+                "author": "Sheikh Mohammed bin Rashid Al Maktoum"
+            },
+            {
+                "quote": "Our heritage is our identity. It defines who we are and reminds us of our duty to those who came before us.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            },
+            {
+                "quote": "No matter how many buildings, foundations, schools and hospitals we build... all these are material entities. The real spirit behind progress is the human spirit.",
+                "author": "Sheikh Zayed bin Sultan Al Nahyan"
+            }
+        ];
+
+        function displayRandomWisdom() {
+            const quoteTextEl = document.getElementById('quote-text');
+            const quoteAuthorEl = document.getElementById('quote-author');
+            
+            const randomIndex = Math.floor(Math.random() * foundersQuotes.length);
+            const selectedQuote = foundersQuotes[randomIndex];
+            
+            quoteTextEl.textContent = `“${selectedQuote.quote}”`;
+            quoteAuthorEl.textContent = `— ${selectedQuote.author}`;
+        }
+
+
+        // ==========================================
+        // INITIALIZE APP CYCLE
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderKaramList();
+            displayRandomWisdom();
+        });
+    </script>
+</body>
+</html>
